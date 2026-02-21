@@ -129,6 +129,9 @@ initContainers:
   volumeMounts:
   - name: artemis-users
     mountPath: /tmp/artemis
+{{- if .Values.extraInitContainers }}
+{{ toYaml .Values.extraInitContainers }}
+{{- end }}
 containers:
 - name: activemq-artemis
   image: {{ required "image repository is required" .Values.image.repository }}:{{ required "image tag is required" .Values.image.tag }}
